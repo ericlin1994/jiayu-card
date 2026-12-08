@@ -160,7 +160,7 @@
   .card .cta-links a{color:var(--navy);text-decoration-color:var(--brown)}
 
   /* ── 區塊標題 ── */
-  .sec-title{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.18em;margin:26px 20px 10px}
+  .sec-title{font-size:15px;font-weight:800;color:var(--muted);letter-spacing:.14em;line-height:1.5;margin:28px 20px 12px}
   .sec-title em{font-style:normal;color:var(--brown-text)}
 
   /* ── 橫向卡片輪播（對應原圖 1/7～7/7） ── */
@@ -183,7 +183,7 @@
   .rail-arrow:disabled{opacity:.38;border-color:rgba(138,106,47,.4);cursor:default;box-shadow:none}
   .rail-arrow[hidden]{display:none}
   .card{flex:0 0 86%;scroll-snap-align:center;background:#fff;border-radius:var(--radius);
-        padding:18px 16px;box-shadow:0 6px 22px rgba(46,28,51,.10);border:1px solid rgba(46,28,51,.06)}
+        padding:20px 16px;box-shadow:0 6px 22px rgba(46,28,51,.10);border:1px solid rgba(46,28,51,.06)}
   .card h3{margin:0 0 4px;font-size:19px;color:var(--navy);letter-spacing:.02em;line-height:1.5}
   .card h3 em{font-style:normal;color:var(--brown)}
   .card .sub{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
@@ -428,7 +428,7 @@
           padding:22px 18px;border:0;border-radius:16px;
           background:linear-gradient(180deg,#6A4470 0%,var(--navy) 52%,#321C3A 100%);
           color:#fff;font-size:20px;font-weight:800;font-family:inherit;letter-spacing:.06em;
-          box-shadow:0 6px 0 #4A3814, 0 14px 24px rgba(74,56,20,.34),
+          box-shadow:0 6px 0 #4A3814, 0 14px 24px rgba(0,0,0,.34),
                      inset 0 1px 0 rgba(255,255,255,.24);
           transform:translateY(0);
           transition:transform .07s ease, box-shadow .07s ease, filter .12s ease;
@@ -437,13 +437,13 @@
   #shareScreen button:active,
   #shareScreen button.is-pressed{
           transform:translateY(5px);
-          box-shadow:0 1px 0 #4A3814, 0 5px 12px rgba(74,56,20,.26),
+          box-shadow:0 1px 0 #4A3814, 0 5px 12px rgba(0,0,0,.26),
                      inset 0 1px 0 rgba(255,255,255,.18);
           filter:brightness(1.07)}
   /* 處理中（選擇器已開啟）：維持按下的樣子並變暗 */
   #shareScreen button.is-busy{
           transform:translateY(4px);cursor:default;filter:brightness(.93);
-          box-shadow:0 2px 0 #4A3814, 0 8px 16px rgba(74,56,20,.3),
+          box-shadow:0 2px 0 #4A3814, 0 8px 16px rgba(0,0,0,.3),
                      inset 0 1px 0 rgba(255,255,255,.16)}
   /* 底部 CTA 條：靠 flex 推到底部（margin-top:auto），內容變長時 sticky 也會黏著 */
   #shareScreen .ss-bar{
@@ -459,14 +459,14 @@
           padding:22px 18px;border:0;border-radius:16px;text-align:center;text-decoration:none;
           background:linear-gradient(180deg,#6A4470 0%,var(--navy) 52%,#321C3A 100%);
           color:#fff;font-size:20px;font-weight:800;font-family:inherit;letter-spacing:.06em;
-          box-shadow:0 6px 0 #4A3814, 0 14px 24px rgba(74,56,20,.34),
+          box-shadow:0 6px 0 #4A3814, 0 14px 24px rgba(0,0,0,.34),
                      inset 0 1px 0 rgba(255,255,255,.24);
           transform:translateY(0);
           transition:transform .07s ease, box-shadow .07s ease, filter .12s ease;
           -webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
   #shareScreen .ss-openline:active{
           transform:translateY(5px);
-          box-shadow:0 1px 0 #4A3814, 0 5px 12px rgba(74,56,20,.26),
+          box-shadow:0 1px 0 #4A3814, 0 5px 12px rgba(0,0,0,.26),
                      inset 0 1px 0 rgba(255,255,255,.18);
           filter:brightness(1.07)}
   #ssDiag{display:none;margin:26px 0 0;padding:12px 14px;border-radius:12px;background:#1E1633;color:#D5E0DA;
@@ -515,14 +515,14 @@
 <div id="pageContent">
   <style>
   /* rail 版面（jiayu）：hero／關於／左右滑動卡片／聯絡。rail／.card／.count 的 CSS 與 JS 在殼層（同母模板） */
-  .hero .logo-box{display:inline-block;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(20,8,40,.35)}
+  .hero .logo-box{display:inline-block;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
   .hero .logo-box img{display:block;width:min(220px,62vw);height:auto;border-radius:8px}
   .hero .name{margin-top:18px}
   .hero .slogan{margin-top:14px}
   .hero .slogan .big{font-size:24px;letter-spacing:.04em}
   .hero .cta-row{margin-top:20px}
   .hero::after{background:radial-gradient(120% 85% at 82% -12%,rgba(232,214,188,.30),transparent 62%)}
-  .about-sec{margin:0 16px 8px}
+  .about-sec{margin:0 16px 24px}
   .about-sec .about{margin:0 0 12px}
   .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .st-grid>div{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:14px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
