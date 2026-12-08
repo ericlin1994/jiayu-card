@@ -514,7 +514,7 @@
      所以換客戶時只要重跑本檔即可，兩邊內容自動一致 -->
 <div id="pageContent">
   <style>
-  /* 線性直式版面（jiayu）：hero／關於／六大主題／聯絡 */
+  /* rail 版面（jiayu）：hero／關於／左右滑動卡片／聯絡。rail／.card／.count 的 CSS 與 JS 在殼層（同母模板） */
   .hero .logo-box{display:inline-block;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(20,8,40,.35)}
   .hero .logo-box img{display:block;width:min(220px,62vw);height:auto;border-radius:8px}
   .hero .name{margin-top:18px}
@@ -525,21 +525,39 @@
   .about-sec{margin:0 16px 8px}
   .about-sec .about{margin:0 0 12px}
   .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .st-grid>div{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:14px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-  .st-grid .st-i{font-size:24px;line-height:1.2}
-  .st-grid b{font-size:14px;line-height:1.5;color:var(--gold-2);font-weight:800;letter-spacing:.02em}
-  .th-grid{display:grid;gap:12px;margin:0 16px}
-  .th-card{position:relative;background:#fff;border:1px solid rgba(75,54,124,.12);border-radius:16px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(75,54,124,.08)}
-  .th-n{position:absolute;right:14px;top:10px;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--gold);opacity:.7}
-  .th-card h3{margin:0 40px 6px 0;font-family:var(--serif);font-size:18px;line-height:1.45;color:var(--navy)}
-  .th-card p{margin:0 0 12px;font-size:14px;line-height:1.75;color:#3B4A45}
-  .th-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .st-grid>div{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:14px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .st-grid b{font-size:21px;line-height:1.3;color:var(--gold-2);font-weight:800;letter-spacing:.02em}
+  .st-grid span{font-size:12.5px;line-height:1.5;color:#E3DAF0}
+  .card .bt2{margin:14px 0 8px;font-size:12.5px;font-weight:800;color:var(--brown-text);letter-spacing:.1em}
+  .card .note{margin:10px 0 0;font-size:13px;line-height:1.7;color:#4E5A53}
+  .card .pledge{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--navy);line-height:1.7}
+  .pts{list-style:none;margin:0;padding:0}
+  .pts li{position:relative;padding-left:22px;margin-bottom:6px;font-size:14px;line-height:1.65;color:#3B4A45}
+  .pts li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brown);font-weight:800}
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dims div{background:#F3EDF8;border:1px solid rgba(75,54,124,.10);border-radius:12px;padding:9px 8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--navy)}
+  .dims span{display:block;font-size:17px;margin-bottom:2px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
+  .facts.one{grid-template-columns:1fr;gap:6px}
+  .facts div{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+  .facts.one div{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .facts b{font-size:17px;line-height:1.3;color:var(--gold-2);letter-spacing:.02em}
+  .facts span{font-size:12px;line-height:1.5;color:#E3DAF0}
+  .facts.one span{text-align:right}
+  .lines{display:flex;flex-wrap:wrap;gap:6px}
+  .lines span{background:#F3EDF8;border:1px solid rgba(75,54,124,.12);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.5}
+  .lines.creds2 span{background:#fff;border-color:rgba(78,139,98,.45)}
+  .th-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .th-btns.three{grid-template-columns:1fr 1fr 1fr}
   .th-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 8px;border-radius:12px;
         border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:13.5px;font-weight:800;line-height:1.35;
         text-decoration:none;cursor:pointer;letter-spacing:.02em}
   .th-btn:first-child{background:var(--navy);color:#fff}
+  .th-btns.three .th-btn:first-child{background:#fff;color:var(--navy)}
   .th-btn:active{filter:brightness(.92)}
   .th-btn:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+  .card .cta-row{margin-top:16px}
+  .disclaimer{margin:14px 20px 4px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--muted)}
   </style>
   <!-- ═══════════ HERO ═══════════ -->
   <header class="hero">
@@ -559,20 +577,86 @@
   <!-- ═══════════ ABOUT ═══════════ -->
   <h2 class="sec-title">ABOUT｜關於 <em>Zinzino</em></h2>
   <section class="about-sec">
-    <p class="about">Zinzino 是一家源自瑞典的健康科技企業，結合居家血液檢測、精準營養與科學研究，提供可追蹤、可驗證的健康管理方案。秉持「Test, Don't Guess」的理念，讓健康不再依靠猜測，而是建立在數據與科學之上。</p>
-    <div class="st-grid"><div><span class="st-i">🌍</span><b>全球 100+ 市場</b></div><div><span class="st-i">🧬</span><b>超過 190 萬次健康檢測</b></div><div><span class="st-i">🤝</span><b>50,000+ 全球合作夥伴</b></div><div><span class="st-i">🇸🇪</span><b>瑞典 2005 年創立</b></div></div>
+    <p class="about">Zinzino 聖希諾是源自斯堪地那維亞（瑞典）的全球健康科技公司，2005 年由 Hilde 與 Ørjan Sæle 創立於奧斯陸，2014 年在納斯達克第一北市場（Nasdaq First North）公開上市。核心理念是 Test, Don't Guess——先檢測、再管理。2025 年邁入 20 週年，並收購美國健康公司 Zurvita 全部資產。</p>
+    <div class="st-grid"><div><b>2005</b><span>創立</span></div><div><b>100+</b><span>全球市場</span></div><div><b>1,974,223</b><span>次 BalanceTest 已完成</span></div><div><b>45,000+</b><span>獨立合作夥伴</span></div></div>
   </section>
 
-  <!-- ═══════════ THEMES ═══════════ -->
-  <h2 class="sec-title">THEMES｜六大主題</h2>
-  <section class="th-grid">
-    <article class="th-card"><span class="th-n">01</span><h3>科學健康檢測</h3><p>透過居家血液檢測了解身體真實需求：血糖、脂肪酸平衡、腸道菌群與維生素 D。</p><div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=ztest&amp;u=https%3A%2F%2Fwww.zinzinotest.com%2Fzht%3FsetLanguage%3Dzht" target="_blank" rel="noopener">平衡測試查詢</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=why&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fpartnerweb%2Fabout%2Fwhy-zinzino" target="_blank" rel="noopener">為何選擇 Zinzino</a></div></article>
-    <article class="th-card"><span class="th-n">02</span><h3>營養保健產品</h3><p>個人化營養補充，從 Omega-3 平衡油到維生素、益生菌與膠原蛋白，依檢測數據精準補充。</p><div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=shop&amp;u=https%3A%2F%2Fwww.zinzino.com%2Fshop%2F2015307024%2Ftw%2Fzh-tw%2Fproducts%2Fpremier-kits" target="_blank" rel="noopener">如何訂閱</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=quality&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fpartnerweb%2Fabout%2Fproof-of-quality" target="_blank" rel="noopener">品質證明</a></div></article>
-    <article class="th-card"><span class="th-n">03</span><h3>推廣科學健康講座</h3><p>協助個人、家庭與企業建立正確的健康觀念，把科學帶進日常。</p><div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=main&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw" target="_blank" rel="noopener">激發生活的改變</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=omega3&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fexplore%2Fbalance-concept" target="_blank" rel="noopener">經測試有效的 Omega-3</a></div></article>
-    <article class="th-card"><span class="th-n">04</span><h3>健康管理諮詢 / 顧問服務</h3><p>一對一健康諮詢，從檢測數據解讀到日常營養，提供完整陪伴。</p><div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=philosophy&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fpartnerweb%2Fabout%2Fproduct-philosophy" target="_blank" rel="noopener">產品哲學</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=omega&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fexplore%2Fomega-supplements" target="_blank" rel="noopener">Omega 營養補充品</a></div></article>
-    <article class="th-card"><span class="th-n">05</span><h3>瑞典科學 • 全球信賴</h3><p>源自北歐的個人化營養品牌，透過科學檢測打造精準且可追蹤的健康方案。</p><div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=opportunity&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fexplore%2Fshare-our-story--business-opportunity" target="_blank" rel="noopener">分享機會</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=concepts&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fexplore%2Fexplore-product-concepts" target="_blank" rel="noopener">分享產品概念</a></div></article>
-    <article class="th-card"><span class="th-n">06</span><h3>健康從這裡開始</h3><p>加入我們，一起把健康建立在數據與科學之上。</p><div class="th-btns"><button type="button" class="th-btn" onclick="shareCard()">分享名片給朋友</button><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=ig&amp;u=https%3A%2F%2Fwww.instagram.com%2Fzinzinoofficial" target="_blank" rel="noopener">Instagram</a></div></article>
-  </section>
+  <!-- ═══════════ RAIL（左右滑動 6 張卡） ═══════════ -->
+  <div class="rail-sec">
+  <p class="rail-hint" id="railHint"><span class="arr l" aria-hidden="true">←</span> <span class="rh-txt">左右滑動看更多</span> <span class="arr r" aria-hidden="true">→</span></p>
+  <div class="rail" id="rail">
+
+    <article class="card">
+      <h3>我們專為<em>誰服務</em></h3>
+      <div class="grid6">
+        <div><span>🔍</span>想了解自身健康狀況的人</div><div><span>🍱</span>外食族</div><div><span>👨‍👩‍👧</span>想為家人把關的人</div><div><span>💼</span>想經營健康事業的人</div><div><span>📊</span>想用數據追蹤變化的人</div><div><span>🥗</span>注重飲食與生活品質的人</div>
+      </div>
+      <div class="box">
+        <div class="bt">常見困擾</div>
+        <ul class="warn">
+          <li>靠感覺補營養，不確定自己缺什麼</li><li>不知道 Omega-3 夠不夠</li><li>買了保健食品卻沒有數據可對照</li><li>想追蹤變化，卻不知從何開始</li>
+        </ul>
+      </div>
+      <div class="talk">Test, Don't Guess——先檢測，再管理。</div>
+    </article>
+
+    <article class="card">
+      <h3>科學<em>健康檢測</em></h3>
+      <p class="sub">BalanceTest｜居家乾血斑檢測</p>
+      <ul class="pts"><li>以乾血斑方式採樣</li><li>分析 11 種脂肪酸</li><li>匿名實驗室分析</li><li>Balance 概念：120 天內了解並追蹤 Omega-6:3 比例（目標 <3:1）</li></ul>
+      <div class="bt2">檢測面向</div>
+      <div class="dims"><div><span>🩸</span>血糖</div><div><span>⚖️</span>脂肪酸平衡（Omega-6:3、Omega-3 Index）</div><div><span>🦠</span>腸道菌群</div><div><span>☀️</span>維生素 D</div></div>
+      <div class="bt2">三步驟</div>
+      <ol class="steps"><li><b>進行檢測</b></li><li><b>專屬健康方案</b></li><li><b>追蹤脂肪酸狀態變化</b></li></ol>
+      <div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=ztest&amp;u=https%3A%2F%2Fwww.zinzinotest.com%2Fzht%3FsetLanguage%3Dzht" target="_blank" rel="noopener">平衡測試查詢</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=omega3&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fexplore%2Fbalance-concept" target="_blank" rel="noopener">經測試有效的 Omega-3</a></div>
+    </article>
+
+    <article class="card">
+      <h3>營養<em>保健產品</em></h3>
+      <p class="sub">BalanceOil+ 配方重點</p>
+      <div class="facts"><div><b>60%</b><span>高純度魚油</span></div><div><b>40%</b><span>早收特級初榨橄欖油（富含多酚）</span></div><div><b>20 微克</b><span>天然維生素 D3</span></div><div><b>6,600 毫克</b><span>每份魚油</span></div><div><b>4,000 毫克</b><span>每份橄欖油</span></div><div><b>20:10</b><span>EPA:DHA</span></div></div>
+      <p class="note">來源為小型野生捕撈沙丁魚、鯖魚、鯷魚（太平洋／大西洋永續取得），冰島 LYSI 製造。另有 BalanceOil+ Vegan（The Vegan Society 純素認證）。</p>
+      <div class="bt2">產品線</div>
+      <div class="lines"><span>🐟 OMEGA 營養補充品</span><span>🛡️ 免疫</span><span>💪 恢復型</span><span>🌿 腸道健康</span><span>✨ 皮膚營養（Arctic 海洋膠原蛋白）</span><span>🧴 護膚</span></div>
+      <div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=shop&amp;u=https%3A%2F%2Fwww.zinzino.com%2Fshop%2F2015307024%2Ftw%2Fzh-tw%2Fproducts%2Fpremier-kits" target="_blank" rel="noopener">如何訂閱</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=quality&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fpartnerweb%2Fabout%2Fproof-of-quality" target="_blank" rel="noopener">品質證明</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=philosophy&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fpartnerweb%2Fabout%2Fproduct-philosophy" target="_blank" rel="noopener">產品哲學</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=omega&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fexplore%2Fomega-supplements" target="_blank" rel="noopener">Omega 營養補充品</a></div>
+    </article>
+
+    <article class="card">
+      <h3>為什麼選擇 <em>Zinzino</em></h3>
+      <div class="facts one"><div><b>85%</b><span>夥伴銷售業績源自終端顧客</span></div><div><b>2014</b><span>納斯達克第一北市場上市</span></div><div><b>45,000+</b><span>全球獨立合作夥伴</span></div><div><b>1,974,223</b><span>次 BalanceTest 已完成</span></div></div>
+      <p class="note">全球最大的脂肪酸乾血斑檢測資料庫。</p>
+      <div class="bt2">國際認證</div>
+      <div class="lines creds2"><span>Friend of the Sea</span><span>GMP</span><span>Informed Sport</span><span>Cologne List</span><span>Halal</span><span>Superior Taste Award 2026</span></div>
+      <div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=why&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fpartnerweb%2Fabout%2Fwhy-zinzino" target="_blank" rel="noopener">為何選擇 Zinzino</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=main&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw" target="_blank" rel="noopener">激發生活的改變</a></div>
+    </article>
+
+    <article class="card">
+      <h3>品牌<em>承諾</em></h3>
+      <p class="pledge">「zinzino」意指具高價值的一份子。</p><p class="pledge">Test, Don't Guess：先檢測、再管理。</p>
+      <div class="bt2">公益</div>
+      <div class="facts one"><div><b>11,536,252 瑞典克朗</b><span>累計捐贈 Glocal Aid</span></div><div><b>1,062 位</b><span>資助印度兒童全額獎學金</span></div><div><b>1,500 名</b><span>2025 年資助兒童</span></div></div>
+      <div class="th-btns"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=opportunity&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fexplore%2Fshare-our-story--business-opportunity" target="_blank" rel="noopener">分享機會</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=concepts&amp;u=https%3A%2F%2Fwww.zinzino.com%2F2015307024%2Ftw%2Fzh-tw%2Fexplore%2Fexplore-product-concepts" target="_blank" rel="noopener">分享產品概念</a></div>
+    </article>
+
+    <article class="card">
+      <h3>聯絡<em>我</em></h3>
+      <div class="box" style="text-align:center;border-style:solid">
+        <p style="margin:0 0 6px;font-weight:800;color:var(--navy);font-size:15px">健康，不用靠猜。</p>
+        <p style="margin:0;font-weight:800;color:#3E7A55;font-size:15px">先檢測，再管理。</p>
+        <p style="margin:8px 0 0;font-size:13.5px;color:#4E5A53">歡迎 LINE 詢問，預約制。</p>
+      </div>
+      <div class="info flat">
+        <div class="row"><div class="k">電話</div><div><a href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=tel&amp;u=tel%3A%2B886976272134" target="_blank" rel="noopener">0976-272134</a></div></div>
+        <div class="row"><div class="k">LINE</div><div class="val">張珈瑜</div></div>
+        <div class="row"><div class="k">Instagram</div><div class="val">@zinzinoofficial</div></div>
+      </div>
+      <nav class="cta-row" aria-label="快速聯絡"><a class="btn line cta-main" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=line&amp;u=https%3A%2F%2Fline.me%2Fti%2Fp%2FIAf3xdbBnF" target="_blank" rel="noopener"><span class="ic">💬</span>加 LINE 好友</a><a class="btn sec" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=ztest&amp;u=https%3A%2F%2Fwww.zinzinotest.com%2Fzht%3FsetLanguage%3Dzht" target="_blank" rel="noopener"><span class="ic">🧪</span>預約健康檢測</a></nav>
+      <div class="th-btns three"><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=tel&amp;u=tel%3A%2B886976272134" target="_blank" rel="noopener">撥打電話</a><a class="th-btn" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=ig&amp;u=https%3A%2F%2Fwww.instagram.com%2Fzinzinoofficial" target="_blank" rel="noopener">Instagram</a><button type="button" class="th-btn" onclick="shareCard()">分享名片給朋友</button></div>
+    </article>
+
+  </div>
+  </div><!-- /.rail-sec -->
+  <div class="count" id="count"><b>1</b> / 6　左右滑動看更多</div>
 
   <!-- ═══════════ VISIT ═══════════ -->
   <h2 class="sec-title">VISIT｜聯絡資訊</h2>
@@ -581,6 +665,7 @@
     <div class="row"><div class="k">LINE</div><div class="val">張珈瑜</div></div>
     <div class="row"><div class="k">Instagram</div><div class="val">@zinzinoofficial</div></div>
   </div>
+  <p class="disclaimer">食品補充品不應作為均衡飲食及健康生活方式的替代品。</p>
   <!-- ═══════════ 底部常駐列（sticky） ═══════════ -->
   <nav class="dock" aria-label="快速聯絡">
     <a class="btn line" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=line&amp;u=https%3A%2F%2Fline.me%2Fti%2Fp%2FIAf3xdbBnF" target="_blank" rel="noopener">LINE 諮詢</a><a class="btn tel" href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=tel&amp;u=tel%3A%2B886976272134" target="_blank" rel="noopener">撥打電話</a>
