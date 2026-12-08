@@ -29,9 +29,9 @@
 <style>
   :root{
     --navy:#45284F; --navy-2:#321C3A; --navy-3:#6A4470; --btn:#7A4F8C;
-    --brown:#6E5320; --gold:#C9A86B; --gold-2:#E8D6BC;
+    --brown:#886225; --gold:#D5AA65; --gold-2:#EBC987;
     /* --muted／--brown-text 已對齊 theme：小字在淡紫白 #F7F2FB 上 muted 6.55／brown-text 4.55，白底 #FFF 上 7.22／5.02（WCAG 實算，皆 ≥4.5:1） */
-    --ink:#2E1C33; --paper:#F7F2FB; --muted:#5C5273; --brown-text:#8A6A2F; --red:#B4462F;
+    --ink:#2E1C33; --paper:#F7F2FB; --muted:#5C5273; --brown-text:#906827; --red:#B4462F;
     --radius:20px;
     /* TODO C: 官網 / LINE / IG / FB 連結集中在頁面最下方 JS 的 LINKS 物件，改那裡就好 */
   }
@@ -85,9 +85,9 @@
   /* 第一屏價格：≥15px、白字壓在深色底（對比實測見驗收） */
   .hero-price{margin:14px auto 0;font-size:16px;font-weight:800;line-height:1.5;color:#fff;letter-spacing:.05em;
         text-shadow:0 1px 3px rgba(8,20,24,.5)}
-  .btn.primary{background:linear-gradient(180deg,#8A6A2F,#6E5320);color:#fff;font-weight:800;
+  .btn.primary{background:linear-gradient(180deg,#D5AA65,#BE9450);color:#2E1C33;font-weight:800;
        border-color:rgba(255,255,255,.34);
-       box-shadow:0 4px 0 rgba(10,20,18,.65), 0 8px 16px rgba(0,0,0,.24),
+       box-shadow:0 4px 0 #9C7A3C, 0 8px 16px rgba(0,0,0,.24),
                   inset 0 1px 0 rgba(255,255,255,.34)}
   .slogan{margin:12px auto 0;max-width:340px;font-size:17px;line-height:1.7;font-weight:600;color:#F3EEF9}
   .slogan i{display:block;font-style:normal;font-size:15px;color:var(--gold-2);letter-spacing:.2em}
@@ -122,16 +122,16 @@
   .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:20px}
   .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
        padding:12px 5px;border-radius:14px;text-decoration:none;font-size:14px;font-weight:700;
-       color:#fff;background:linear-gradient(180deg,#8A6A2F,#6E5320);
+       color:#2E1C33;background:linear-gradient(180deg,#D5AA65,#BE9450);
        border:1px solid rgba(255,255,255,.52);letter-spacing:.03em;
        /* 立體：硬邊厚度 + 內上緣高光 + 柔散陰影 */
-       box-shadow:0 4px 0 rgba(10,20,18,.55), 0 8px 16px rgba(0,0,0,.22),
+       box-shadow:0 4px 0 #9C7A3C, 0 8px 16px rgba(0,0,0,.22),
                   inset 0 1px 0 rgba(255,255,255,.20);
        transform:translateY(0);
        transition:transform .07s ease, box-shadow .07s ease, filter .12s ease}
   .btn:active,.btn.is-pressed{
        transform:translateY(4px);
-       box-shadow:0 1px 0 rgba(10,20,18,.5), 0 3px 8px rgba(0,0,0,.18),
+       box-shadow:0 1px 0 #9C7A3C, 0 3px 8px rgba(0,0,0,.18),
                   inset 0 1px 0 rgba(255,255,255,.14);
        filter:brightness(1.08)}
   .btn .ic{font-size:19px;line-height:1}   /* emoji 圖示（例：📱）要跟 19px 的圖片圖示同高 */
@@ -139,15 +139,15 @@
   .btn .ic svg{width:20px;height:20px;display:block}
   /* Google Maps 是水滴形，視覺重量比方形 logo 輕，單獨放大補償 */
   .btn .ic svg.gm{width:auto;height:22px}
-  .btn.line{background:linear-gradient(180deg,#8A6A2F,#6E5320)}
-  .btn.tel{background:linear-gradient(180deg,#8A6A2F,#6E5320)}
+  .btn.line{background:linear-gradient(180deg,#D5AA65,#BE9450)}
+  .btn.tel{background:linear-gradient(180deg,#D5AA65,#BE9450)}
 
   /* ── 行動列（第一屏／聯絡卡共用）：1 顆主按鈕（LINE）＋1 顆次按鈕（電話）並排，樣式沿用底部 dock；
         看價目表／導航到店降為文字連結。所有按鈕字級 ≥14px、高 ≥52px，連結高 ≥44px ── */
   .cta-row{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:16px}
   .cta-row .btn{flex-direction:row;gap:8px;min-height:52px;padding:12px 8px;font-size:15px;font-weight:800;white-space:nowrap}
   /* 次按鈕：半透明描邊，視覺上讓位給主按鈕 */
-  .hero .cta-row .btn.sec{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.72);
+  .hero .cta-row .btn.sec{color:#fff;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.72);
         box-shadow:none}
   .cta-links{display:flex;justify-content:center;gap:6px;margin:6px 0 0}
   .cta-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;
@@ -172,7 +172,7 @@
   /* 左右箭頭（JS 在 bindRail 建立）：疊在輪播列兩側、垂直置中；44×44 觸控區 */
   .rail-wrap{position:relative}
   .rail-arrow{position:absolute;top:0;z-index:2;width:44px;height:44px;padding:0 0 3px;
-    border:1px solid rgba(138,106,47,.55);border-radius:50%;background:rgba(247,242,251,.82);color:var(--navy);
+    border:1px solid rgba(144,104,39,.55);border-radius:50%;background:rgba(247,242,251,.82);color:var(--navy);
     font-size:26px;line-height:1;font-family:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(46,28,51,.18);
     -webkit-tap-highlight-color:transparent;transition:opacity .2s,background .2s,top .25s ease}
@@ -180,7 +180,7 @@
   .rail-arrow.next{right:2px}
   .rail-arrow:hover:not(:disabled){background:rgba(247,242,251,.96);color:var(--brown)}
   .rail-arrow:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
-  .rail-arrow:disabled{opacity:.38;border-color:rgba(138,106,47,.4);cursor:default;box-shadow:none}
+  .rail-arrow:disabled{opacity:.38;border-color:rgba(144,104,39,.4);cursor:default;box-shadow:none}
   .rail-arrow[hidden]{display:none}
   .card{flex:0 0 86%;scroll-snap-align:center;background:#fff;border-radius:var(--radius);
         padding:20px 16px;box-shadow:0 6px 22px rgba(46,28,51,.10);border:1px solid rgba(46,28,51,.06)}
@@ -233,7 +233,7 @@
   .steps li{position:relative;padding:5px 0 5px 42px;border-bottom:1px dashed rgba(46,28,51,.10);font-size:13.5px;line-height:1.6;color:#3E3458}
   .steps li:last-child{border-bottom:0}
   .steps li::before{counter-increment:s;content:"0" counter(s);position:absolute;left:0;top:5px;
-        font-size:13px;font-weight:800;color:#fff;background:#8A6A2F;border-radius:8px;padding:3px 7px}
+        font-size:13px;font-weight:800;color:#fff;background:#886225;border-radius:8px;padding:3px 7px}
   .steps b{color:var(--navy)}
 
   /* 2x2 工藝 */
@@ -380,7 +380,7 @@
   }
   .btn:focus-visible,.topbar button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
   @keyframes pulse{0%,100%{filter:brightness(1)}
-                   50%{filter:brightness(1.14) drop-shadow(0 0 7px rgba(138,106,47,.55))}}
+                   50%{filter:brightness(1.14) drop-shadow(0 0 7px rgba(144,104,39,.55))}}
   /* 底部常駐列：sticky（in-flow，不用 fixed）。放在 #pageContent 最後，捲動時黏在視窗底部，
      捲到頁尾時回到自然位置，不會蓋住下方 tip／footer */
   .dock{position:sticky;bottom:0;z-index:30;margin-top:18px;
@@ -521,7 +521,7 @@
   .hero .slogan{margin-top:14px}
   .hero .slogan .big{font-size:24px;letter-spacing:.04em}
   .hero .cta-row{margin-top:20px}
-  .hero::after{background:radial-gradient(120% 85% at 82% -12%,rgba(232,214,188,.30),transparent 62%)}
+  .hero::after{background:radial-gradient(120% 85% at 82% -12%,rgba(235,201,135,.30),transparent 62%)}
   .about-sec{margin:0 16px 24px}
   .about-sec .about{margin:0 0 12px}
   .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -549,7 +549,7 @@
   @media (max-width:374px){ .facts.one div{flex-direction:column;align-items:flex-start;gap:2px} .facts.one span{text-align:left} }
   .lines{display:flex;flex-wrap:wrap;gap:6px}
   .lines span{background:#F3EDF8;border:1px solid rgba(69,40,79,.12);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.5}
-  .lines.creds2 span{background:#fff;border-color:rgba(201,168,107,.45)}
+  .lines.creds2 span{background:#fff;border-color:rgba(213,170,101,.45)}
   .th-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
   .th-btns.three{grid-template-columns:1fr 1fr 1fr}
   .th-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 8px;border-radius:12px;
@@ -645,7 +645,7 @@
       <h3>聯絡<em>我</em></h3>
       <div class="box" style="text-align:center;border-style:solid">
         <p style="margin:0 0 6px;font-weight:800;color:var(--navy);font-size:15px">健康，不用靠猜。</p>
-        <p style="margin:0;font-weight:800;color:#8A6A2F;font-size:15px">先檢測，再管理。</p>
+        <p style="margin:0;font-weight:800;color:#906827;font-size:15px">先檢測，再管理。</p>
         <p style="margin:8px 0 0;font-size:13.5px;color:#4D4366">歡迎 LINE 詢問，預約制。</p>
       </div>
       <div class="info flat">
