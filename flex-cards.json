@@ -16,7 +16,7 @@
               "size": "full",
               "aspectMode": "cover",
               "gravity": "top",
-              "aspectRatio": "20:32",
+              "aspectRatio": "20:28",
               "action": {
                 "type": "uri",
                 "label": "開啟名片",
@@ -36,7 +36,7 @@
                 },
                 {
                   "type": "box",
-                  "layout": "horizontal",
+                  "layout": "vertical",
                   "contents": [
                     {
                       "type": "box",
@@ -49,7 +49,6 @@
                           "align": "center"
                         }
                       ],
-                      "flex": 2,
                       "backgroundColor": "#724C8D",
                       "cornerRadius": "md",
                       "paddingTop": "8px",
@@ -62,47 +61,54 @@
                     },
                     {
                       "type": "box",
-                      "layout": "vertical",
+                      "layout": "horizontal",
+                      "spacing": "md",
                       "contents": [
                         {
-                          "type": "text",
-                          "text": "+LINE",
-                          "color": "#ffffff",
-                          "align": "center"
-                        }
-                      ],
-                      "flex": 1,
-                      "backgroundColor": "#AB599E",
-                      "cornerRadius": "md",
-                      "paddingTop": "8px",
-                      "paddingBottom": "8px",
-                      "action": {
-                        "type": "uri",
-                        "label": "action",
-                        "uri": "https://liff.line.me/2011946176-OWaDN0zD?t=1&c=jiayu&to=line&u=https%3A%2F%2Fline.me%2Fti%2Fp%2FIAf3xdbBnF"
-                      }
-                    },
-                    {
-                      "type": "box",
-                      "layout": "vertical",
-                      "contents": [
+                          "type": "box",
+                          "layout": "vertical",
+                          "contents": [
+                            {
+                              "type": "text",
+                              "text": "+LINE",
+                              "color": "#ffffff",
+                              "align": "center"
+                            }
+                          ],
+                          "flex": 1,
+                          "backgroundColor": "#AB599E",
+                          "cornerRadius": "md",
+                          "paddingTop": "8px",
+                          "paddingBottom": "8px",
+                          "action": {
+                            "type": "uri",
+                            "label": "action",
+                            "uri": "https://liff.line.me/2011946176-OWaDN0zD?t=1&c=jiayu&to=line&u=https%3A%2F%2Fline.me%2Fti%2Fp%2FIAf3xdbBnF"
+                          }
+                        },
                         {
-                          "type": "text",
-                          "text": "分享名片",
-                          "color": "#ffffff",
-                          "align": "center"
+                          "type": "box",
+                          "layout": "vertical",
+                          "contents": [
+                            {
+                              "type": "text",
+                              "text": "分享名片",
+                              "color": "#ffffff",
+                              "align": "center"
+                            }
+                          ],
+                          "backgroundColor": "#724C8D",
+                          "cornerRadius": "md",
+                          "paddingTop": "8px",
+                          "paddingBottom": "8px",
+                          "flex": 1,
+                          "action": {
+                            "type": "uri",
+                            "label": "action",
+                            "uri": "https://liff.line.me/2011946176-OWaDN0zD?share=1&c=jiayu&src=https%3A%2F%2Fjiayu.cardtaiwan.com%2Fflex-cards.json%3Fv%3D2026-12-08-02&v=2026-12-08-02#share=1&c=jiayu&src=https%3A%2F%2Fjiayu.cardtaiwan.com%2Fflex-cards.json%3Fv%3D2026-12-08-02"
+                          }
                         }
-                      ],
-                      "backgroundColor": "#724C8D",
-                      "cornerRadius": "md",
-                      "paddingTop": "8px",
-                      "paddingBottom": "8px",
-                      "flex": 1,
-                      "action": {
-                        "type": "uri",
-                        "label": "action",
-                        "uri": "https://liff.line.me/2011946176-OWaDN0zD?share=1&c=jiayu&src=https%3A%2F%2Fjiayu.cardtaiwan.com%2Fflex-cards.json%3Fv%3D2026-12-08-02&v=2026-12-08-02#share=1&c=jiayu&src=https%3A%2F%2Fjiayu.cardtaiwan.com%2Fflex-cards.json%3Fv%3D2026-12-08-02"
-                      }
+                      ]
                     }
                   ],
                   "offsetTop": "10px",
