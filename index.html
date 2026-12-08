@@ -63,7 +63,7 @@
         background-color:var(--navy-2);
         color:#fff;border-radius:0 0 28px 28px;padding:22px 20px 20px;text-align:center;overflow:hidden}
   .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
-        background:radial-gradient(120% 85% at 82% -12%,rgba(201,162,39,.26),transparent 62%)}
+        background:radial-gradient(120% 85% at 82% -12%,rgba(213,170,101,.26),transparent 62%)}
   .logo{font-size:17px;font-weight:800;letter-spacing:.30em;color:#fff}
   /* 品牌副標：原 11px --gold(#26A69A) 壓在照片上約 3.44:1 → 改亮色 --gold-2 + 13px + 文字陰影，實測見驗收 */
   .logo small{display:block;font-size:13px;font-weight:700;letter-spacing:.34em;color:var(--gold-2);margin-top:4px;
@@ -272,7 +272,7 @@
   .rev .pic img{width:100%;height:100%;object-fit:cover;display:block}
   .rev .pic.ph{display:flex;align-items:center;justify-content:center;font-size:10px;color:#9A90B2;text-align:center;padding:4px}
   .rev .who{font-size:13px;font-weight:800;color:var(--navy)}
-  .rev .stars{color:#E8A33D;font-size:12px;letter-spacing:.08em}
+  .rev .stars{color:#D5AA65;font-size:12px;letter-spacing:.08em}
   .rev .txt{font-size:13px;color:#4D4366;line-height:1.65;margin:3px 0 0}
 
   .count{text-align:center;font-size:12px;color:var(--muted);margin:-4px 0 0;letter-spacing:.06em}
@@ -1390,9 +1390,9 @@ async function shareCard(){
         const P = JSON.parse(JSON.stringify(flexPayload)).contents.contents;
         const cp = o => JSON.parse(JSON.stringify(o));
         const hbox = kids => ({ type:'box', layout:'horizontal', spacing:'sm', contents:kids });
-        const b3 = () => [ { type:'button', style:'primary', color:'#1F3A37', action:{ type:'uri', label:'官方網站', uri: LINKS.site } },
-                           { type:'button', style:'primary', color:'#D9B98C', action:{ type:'uri', label:'LINE 諮詢', uri: LINKS.line } },
-                           { type:'button', style:'primary', color:'#1F3A37', action:{ type:'uri', label:'導航門市', uri: LINKS.map } } ];
+        const b3 = () => [ { type:'button', style:'primary', color:'#45284F', action:{ type:'uri', label:'官方網站', uri: LINKS.site } },
+                           { type:'button', style:'primary', color:'#D5AA65', action:{ type:'uri', label:'LINE 諮詢', uri: LINKS.line } },
+                           { type:'button', style:'primary', color:'#45284F', action:{ type:'uri', label:'導航門市', uri: LINKS.map } } ];
         const shareBtn = { type:'button', style:'secondary', action:{ type:'uri', label:'分享給好友', uri:'https://liff.line.me/2011946176-sSZrwQFG?share=1' } };
         const oneBtn = { type:'box', layout:'vertical', contents:[ { type:'button', style:'primary', action:{ type:'uri', label:'官方網站', uri: LINKS.site } } ] };
         const bigFooter = { type:'box', layout:'vertical', spacing:'sm', paddingAll:'12px', contents:[ hbox(b3()), shareBtn ] };
@@ -1445,8 +1445,8 @@ async function shareCard(){
         const cp = o => JSON.parse(JSON.stringify(o));
         const IMG_URL = P[0].hero.url;
         const mkBtn = (label, uri, color) => ({ type:'button', style:'primary', color, action:{ type:'uri', label, uri } });
-        const three = () => [ mkBtn('官方網站', LINKS.site, '#1F3A37'), mkBtn('LINE 諮詢', LINKS.line, '#D9B98C'), mkBtn('導航門市', LINKS.map, '#1F3A37') ];
-        const two    = () => [ mkBtn('官方網站', LINKS.site, '#1F3A37'), mkBtn('LINE 諮詢', LINKS.line, '#D9B98C') ];
+        const three = () => [ mkBtn('官方網站', LINKS.site, '#45284F'), mkBtn('LINE 諮詢', LINKS.line, '#D5AA65'), mkBtn('導航門市', LINKS.map, '#45284F') ];
+        const two    = () => [ mkBtn('官方網站', LINKS.site, '#45284F'), mkBtn('LINE 諮詢', LINKS.line, '#D5AA65') ];
         const hbox = kids => ({ type:'box', layout:'horizontal', spacing:'sm', contents:kids });
         const mk = (t, which, size) => {
           const b = {}; if(size) b.size = size;
@@ -1469,9 +1469,9 @@ async function shareCard(){
         const cp = o => JSON.parse(JSON.stringify(o));
         const HERO = cp(P[0].hero);
         const L = 'https://liff.line.me/2011946176-sSZrwQFG';
-        const b3 = () => [ { type:'button', style:'primary', color:'#1F3A37', action:{ type:'uri', label:'官方網站', uri: LINKS.site } },
-                           { type:'button', style:'primary', color:'#D9B98C', action:{ type:'uri', label:'LINE 諮詢', uri: LINKS.line } },
-                           { type:'button', style:'primary', color:'#1F3A37', action:{ type:'uri', label:'導航門市', uri: LINKS.map } } ];
+        const b3 = () => [ { type:'button', style:'primary', color:'#45284F', action:{ type:'uri', label:'官方網站', uri: LINKS.site } },
+                           { type:'button', style:'primary', color:'#D5AA65', action:{ type:'uri', label:'LINE 諮詢', uri: LINKS.line } },
+                           { type:'button', style:'primary', color:'#45284F', action:{ type:'uri', label:'導航門市', uri: LINKS.map } } ];
         const shareBtn = () => ({ type:'button', style:'secondary', action:{ type:'uri', label:'分享給好友', uri: L + '?share=1' }});
         const hbox = kids => ({ type:'box', layout:'horizontal', spacing:'sm', contents:kids });
         const txts = t => [ { type:'text', text:t, color:'#B4462F', weight:'bold' },
@@ -1504,8 +1504,8 @@ async function shareCard(){
         const bodyWithSep = (t, sub) => ({ type:'box', layout:'vertical', contents:[
           { type:'text', text:t, color:'#B4462F', weight:'bold' },
           { type:'text', text:sub, size:'sm', color:'#4D4366', wrap:true },
-          { type:'separator', margin:'md', color:'#E8E1D5' },
-          { type:'text', text:'樣式文字（xl 粗體）', size:'xl', color:'#1F3A37', weight:'bold', align:'start', margin:'md' } ]});
+          { type:'separator', margin:'md', color:'#E6DDF2' },
+          { type:'text', text:'樣式文字（xl 粗體）', size:'xl', color:'#45284F', weight:'bold', align:'start', margin:'md' } ]});
         const mkCard = (t, body) => ({ type:'flex', altText:t,
           contents:{ type:'bubble', hero: cp(P[0].hero), body, footer: cp(goodFooter) } });
         const mkCar = (code, bodyFn) => ({ type:'flex', altText:code, contents:{ type:'carousel',
@@ -1592,18 +1592,18 @@ async function shareCard(){
         const s3 = mkM('S3 footer 橫向 3 顆彩色按鈕＋分享鈕', b => {
           b.footer = { type:'box', layout:'vertical', spacing:'sm', paddingAll:'12px', contents:[
             { type:'box', layout:'horizontal', spacing:'sm', contents:[
-              { type:'button', style:'primary', color:'#1F3A37', action:{ type:'uri', label:'官方網站', uri: LINKS.site } },
-              { type:'button', style:'primary', color:'#D9B98C', action:{ type:'uri', label:'LINE 諮詢', uri: LINKS.line } },
-              { type:'button', style:'primary', color:'#1F3A37', action:{ type:'uri', label:'導航門市', uri: LINKS.map } } ]},
+              { type:'button', style:'primary', color:'#45284F', action:{ type:'uri', label:'官方網站', uri: LINKS.site } },
+              { type:'button', style:'primary', color:'#D5AA65', action:{ type:'uri', label:'LINE 諮詢', uri: LINKS.line } },
+              { type:'button', style:'primary', color:'#45284F', action:{ type:'uri', label:'導航門市', uri: LINKS.map } } ]},
             { type:'button', style:'secondary', action:{ type:'uri', label:'分享給好友', uri: L + '?share=1' } } ]};
         });
         const s4 = mkM('S4 body 加分隔線＋大號樣式文字', b => {
           b.body.contents.splice(1, 0,
-            { type:'separator', margin:'md', color:'#E8E1D5' },
-            { type:'text', text:'樣式文字', size:'xl', color:'#1F3A37', weight:'bold', align:'start', margin:'md' });
+            { type:'separator', margin:'md', color:'#E6DDF2' },
+            { type:'text', text:'樣式文字', size:'xl', color:'#45284F', weight:'bold', align:'start', margin:'md' });
         });
         const prod1 = JSON.parse(JSON.stringify(flexPayload)).contents.contents[0];
-        prod1.body.contents[0] = { type:'text', text:'S5 完整正式版卡片', color:'#1F3A37', weight:'bold' };
+        prod1.body.contents[0] = { type:'text', text:'S5 完整正式版卡片', color:'#45284F', weight:'bold' };
         const s5 = { type:'flex', altText:'S5 完整正式版', contents: prod1 };
         msg = [s1, s2, s3, s4, s5];
         label = 'S1 加圖片／S2 圖片+點擊／S3 橫向彩色按鈕／S4 分隔線樣式／S5 完整版';
@@ -1653,9 +1653,9 @@ async function shareCard(){
         const src7 = JSON.parse(JSON.stringify(flexPayload)).contents.contents;
         const goodFooter = { type:'box', layout:'vertical', spacing:'sm', paddingAll:'12px', contents:[
           { type:'box', layout:'horizontal', spacing:'sm', contents:[
-            { type:'button', style:'primary', color:'#1F3A37', action:{ type:'uri', label:'官方網站', uri: LINKS.site } },
-            { type:'button', style:'primary', color:'#D9B98C', action:{ type:'uri', label:'LINE 諮詢', uri: LINKS.line } },
-            { type:'button', style:'primary', color:'#1F3A37', action:{ type:'uri', label:'導航門市', uri: LINKS.map } } ]},
+            { type:'button', style:'primary', color:'#45284F', action:{ type:'uri', label:'官方網站', uri: LINKS.site } },
+            { type:'button', style:'primary', color:'#D5AA65', action:{ type:'uri', label:'LINE 諮詢', uri: LINKS.line } },
+            { type:'button', style:'primary', color:'#45284F', action:{ type:'uri', label:'導航門市', uri: LINKS.map } } ]},
           { type:'button', style:'secondary', action:{ type:'uri', label:'分享給好友',
             uri: 'https://liff.line.me/2011946176-sSZrwQFG?share=1' } } ]};
         const fixed = src7.map(b => { const c = JSON.parse(JSON.stringify(b)); c.footer = JSON.parse(JSON.stringify(goodFooter)); return c; });
@@ -1681,16 +1681,16 @@ async function shareCard(){
         // Z1：Y2 寫法（只有 color），但用三個真實網址
         const z1 = { type:'bubble', body: lbl('Z1：橫向＋顏色，用真實三網址'),
           footer: vbox([ hbox([
-            urlBtn('primary','#1F3A37', LINKS.site, '官方網站'),
-            urlBtn('primary','#D9B98C', LINKS.line, 'LINE 諮詢'),
-            urlBtn('primary','#1F3A37', LINKS.map,  '導航門市') ]) ]) };
+            urlBtn('primary','#45284F', LINKS.site, '官方網站'),
+            urlBtn('primary','#D5AA65', LINKS.line, 'LINE 諮詢'),
+            urlBtn('primary','#45284F', LINKS.map,  '導航門市') ]) ]) };
 
         // Z2：Y2 寫法＋同一 footer 再接一顆分享鈕
         const z2 = { type:'bubble', body: lbl('Z2：橫向＋顏色＋同 footer 再接分享鈕'),
           footer: vbox([ hbox([
-            urlBtn('primary','#1F3A37', LINKS.site, '官方網站'),
-            urlBtn('primary','#D9B98C', LINKS.line, 'LINE 諮詢'),
-            urlBtn('primary','#1F3A37', LINKS.map,  '導航門市') ]), shareBtn ]) };
+            urlBtn('primary','#45284F', LINKS.site, '官方網站'),
+            urlBtn('primary','#D5AA65', LINKS.line, 'LINE 諮詢'),
+            urlBtn('primary','#45284F', LINKS.map,  '導航門市') ]), shareBtn ]) };
 
         // Z3：原始失敗版 footer（對照）
         const z3 = { type:'bubble', body: lbl('Z3：原始失敗版（對照）'),
@@ -1724,9 +1724,9 @@ async function shareCard(){
         const y1 = { type:'bubble', body: lbl('Y1：橫向 3 顆 plain（對照）'),
                      footer: vbox([ hbox([plain(),plain(),plain()]) ]) };
         const y2 = { type:'bubble', body: lbl('Y2：橫向 3 顆「只有 color」'),
-                     footer: vbox([ hbox([ mk('primary',{color:'#1F3A37'}), mk('primary',{color:'#D9B98C'}), mk('primary',{color:'#1F3A37'}) ]) ]) };
+                     footer: vbox([ hbox([ mk('primary',{color:'#45284F'}), mk('primary',{color:'#D5AA65'}), mk('primary',{color:'#45284F'}) ]) ]) };
         const y3 = { type:'bubble', body: lbl('Y3：橫向 3 顆「color＋height」'),
-                     footer: vbox([ hbox([ mk('primary',{color:'#1F3A37',height:'sm'}), mk('primary',{color:'#D9B98C',height:'sm'}), mk('primary',{color:'#1F3A37',height:'sm'}) ]) ]) };
+                     footer: vbox([ hbox([ mk('primary',{color:'#45284F',height:'sm'}), mk('primary',{color:'#D5AA65',height:'sm'}), mk('primary',{color:'#45284F',height:'sm'}) ]) ]) };
         const y4 = { type:'bubble',
                      body: { type:'box', layout:'vertical', contents:[
                        { type:'text', text:'Y4：橫向 3 顆 plain＋body 內分享鈕', weight:'bold' },
@@ -1751,7 +1751,7 @@ async function shareCard(){
         const w1 = { type:'bubble', body: lbl('W1：3 顆按鈕垂直（基本樣式）'),
                      footer: vbox([ plain('官網'), plain('LINE'), plain('導航') ]) };
         const w2 = { type:'bubble', body: lbl('W2：3 顆按鈕垂直（我們的屬性）'),
-                     footer: vbox([ fancy('官網','#1F3A37'), fancy('LINE','#D9B98C'), shareBtn ]) };
+                     footer: vbox([ fancy('官網','#45284F'), fancy('LINE','#D5AA65'), shareBtn ]) };
         const w3 = { type:'bubble', body: lbl('W3：橫向 box 內 3 顆按鈕'),
                      footer: vbox([ { type:'box', layout:'horizontal', spacing:'sm',
                                       contents:[ plain('官網'), plain('LINE'), plain('導航') ] } ]) };
