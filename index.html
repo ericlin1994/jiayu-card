@@ -23,15 +23,15 @@
 <meta property="og:image" content="https://jiayu.cardtaiwan.com/og.jpg">
 <meta property="og:url" content="https://jiayu.cardtaiwan.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4B367C">
+<meta name="theme-color" content="#3A2A5C">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
 
 <style>
   :root{
-    --navy:#4B367C; --navy-2:#382A5E; --navy-3:#5E4788;
-    --brown:#2F6B4A; --gold:#4E8B62; --gold-2:#7FB59A;
-    /* --muted／--brown-text 已調深：小字在米白 #F7F0E6 與白底 #FFF 上皆 ≥4.5:1（WCAG 公式實算：5.30／5.48） */
-    --ink:#1F3A34; --paper:#F7F0E6; --muted:#56675F; --brown-text:#7A5C26; --red:#B4462F;
+    --navy:#3A2A5C; --navy-2:#2C1F47; --navy-3:#57417F;
+    --brown:#6E5320; --gold:#C9A86B; --gold-2:#E8D6BC;
+    /* --muted／--brown-text 已對齊 theme：小字在淡紫白 #F7F2FB 上 muted 6.55／brown-text 4.55，白底 #FFF 上 7.22／5.02（WCAG 實算，皆 ≥4.5:1） */
+    --ink:#2A1F45; --paper:#F7F2FB; --muted:#5C5273; --brown-text:#8A6A2F; --red:#B4462F;
     --radius:20px;
     /* TODO C: 官網 / LINE / IG / FB 連結集中在頁面最下方 JS 的 LINKS 物件，改那裡就好 */
   }
@@ -56,7 +56,7 @@
   /* 主視覺底：真照片（客戶官網實拍，模糊壓暗）＋ 品牌深藍漸層疊在上面，
      漸層的 alpha 是為了讓白字與 logo 讀得出來 —— 換背景圖時這個 alpha 要重新調。 */
   .hero{position:relative;
-        background-image:linear-gradient(160deg,#3A2A5E 0%,#4B367C 55%,#6B4E9E 100%);
+        background-image:linear-gradient(160deg,#2C1F47 0%,#3A2A5C 55%,#6B4FA0 100%);
         background-size:cover;
         background-position:center top;
         background-repeat:no-repeat;
@@ -69,7 +69,7 @@
   .logo small{display:block;font-size:13px;font-weight:700;letter-spacing:.34em;color:var(--gold-2);margin-top:4px;
         text-shadow:0 1px 3px rgba(8,20,24,.55)}
   .portrait{width:clamp(150px,44vw,184px);height:clamp(150px,44vw,184px);margin:16px auto 12px;border-radius:50%;object-fit:cover;
-        border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(0,0,0,.38);background:#24423B;display:block}
+        border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(0,0,0,.38);background:#3A2A5C;display:block}
   .portrait-ph{width:clamp(150px,44vw,184px);height:clamp(150px,44vw,184px);margin:16px auto 12px;border-radius:50%;
         display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.2em;
         border:2px dashed rgba(255,255,255,.45);color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
@@ -85,33 +85,33 @@
   /* 第一屏價格：≥15px、白字壓在深色底（對比實測見驗收） */
   .hero-price{margin:14px auto 0;font-size:16px;font-weight:800;line-height:1.5;color:#fff;letter-spacing:.05em;
         text-shadow:0 1px 3px rgba(8,20,24,.5)}
-  .btn.primary{background:linear-gradient(180deg,#3A6B5E,#2C564C);color:#fff;font-weight:800;
+  .btn.primary{background:linear-gradient(180deg,#8A6A2F,#6E5320);color:#fff;font-weight:800;
        border-color:rgba(255,255,255,.34);
        box-shadow:0 4px 0 rgba(10,20,18,.65), 0 8px 16px rgba(0,0,0,.24),
                   inset 0 1px 0 rgba(255,255,255,.34)}
-  .slogan{margin:12px auto 0;max-width:340px;font-size:17px;line-height:1.7;font-weight:600;color:#F3EDE1}
+  .slogan{margin:12px auto 0;max-width:340px;font-size:17px;line-height:1.7;font-weight:600;color:#F3EEF9}
   .slogan i{display:block;font-style:normal;font-size:15px;color:var(--gold-2);letter-spacing:.2em}
   .slogan .big{font-size:21px;display:block}
 
   .tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 0}
   .tag{font-size:12.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.10);
-       border:1px solid rgba(255,255,255,.20);color:#EDE6D6;letter-spacing:.04em}
+       border:1px solid rgba(255,255,255,.20);color:#EAE3F3;letter-spacing:.04em}
   /* 信任標籤：不是按鈕 → 無底色、無外框、無陰影，只有 ✓ ＋文字（≥13px） */
   .trust{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:center;margin:12px 0 0}
   .trust span{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:#E2EEEA;
         background:none;border:0;border-radius:0;box-shadow:none;padding:2px 0;white-space:nowrap;letter-spacing:.03em}
   .trust span::before{content:"✓";color:var(--gold-2);font-weight:800}
   .slogan .big.q{font-size:17px;line-height:1.75;font-weight:700}
-.about{margin:0 16px 12px;font-size:14px;line-height:1.85;color:#3B4A45;background:#fff;border:1px solid rgba(31,58,52,.10);border-radius:14px;padding:14px 16px}
+.about{margin:0 16px 12px;font-size:14px;line-height:1.85;color:#3E3458;background:#fff;border:1px solid rgba(42,31,69,.10);border-radius:14px;padding:14px 16px}
 .media{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 16px 18px}
-.mcard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(31,58,52,.10);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.mcard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(42,31,69,.10);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
 .mcard img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}
 .mcard .mb{padding:10px 12px 12px}
 .mcard .mt{display:inline-block;font-size:11px;font-weight:800;color:var(--brown);letter-spacing:.06em;margin-bottom:4px}
-.mcard p{margin:0;font-size:13px;line-height:1.6;color:#3B4A45}
+.mcard p{margin:0;font-size:13px;line-height:1.6;color:#3E3458}
 .mcard:not(.mimg){justify-content:center}
 .creds{list-style:none;padding:0;margin:0}
-  .creds li{display:flex;gap:10px;font-size:13.5px;color:#3B4A45;padding:3px 0;border-bottom:1px dashed rgba(31,58,52,.10)}
+  .creds li{display:flex;gap:10px;font-size:13.5px;color:#3E3458;padding:3px 0;border-bottom:1px dashed rgba(42,31,69,.10)}
   .creds li{gap:8px}
   .creds li b{color:var(--brown);flex:0 0 72px;white-space:nowrap;font-size:11.5px;letter-spacing:-.02em;line-height:1.9;font-weight:800}
   /* ⚠️ 這裡原本是 white-space:nowrap → 公司全名＋職稱一長就頂出卡片右緣（實測「受眾 25 萬+」被切掉）。
@@ -122,7 +122,7 @@
   .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:20px}
   .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
        padding:12px 5px;border-radius:14px;text-decoration:none;font-size:14px;font-weight:700;
-       color:#fff;background:linear-gradient(180deg,#3A6B5E,#2C564C);
+       color:#fff;background:linear-gradient(180deg,#8A6A2F,#6E5320);
        border:1px solid rgba(255,255,255,.52);letter-spacing:.03em;
        /* 立體：硬邊厚度 + 內上緣高光 + 柔散陰影 */
        box-shadow:0 4px 0 rgba(10,20,18,.55), 0 8px 16px rgba(0,0,0,.22),
@@ -139,8 +139,8 @@
   .btn .ic svg{width:20px;height:20px;display:block}
   /* Google Maps 是水滴形，視覺重量比方形 logo 輕，單獨放大補償 */
   .btn .ic svg.gm{width:auto;height:22px}
-  .btn.line{background:linear-gradient(180deg,#3A6B5E,#2C564C)}
-  .btn.tel{background:linear-gradient(180deg,#3A6B5E,#2C564C)}
+  .btn.line{background:linear-gradient(180deg,#8A6A2F,#6E5320)}
+  .btn.tel{background:linear-gradient(180deg,#8A6A2F,#6E5320)}
 
   /* ── 行動列（第一屏／聯絡卡共用）：1 顆主按鈕（LINE）＋1 顆次按鈕（電話）並排，樣式沿用底部 dock；
         看價目表／導航到店降為文字連結。所有按鈕字級 ≥14px、高 ≥52px，連結高 ≥44px ── */
@@ -172,32 +172,32 @@
   /* 左右箭頭（JS 在 bindRail 建立）：疊在輪播列兩側、垂直置中；44×44 觸控區 */
   .rail-wrap{position:relative}
   .rail-arrow{position:absolute;top:0;z-index:2;width:44px;height:44px;padding:0 0 3px;
-    border:1px solid rgba(138,106,47,.55);border-radius:50%;background:rgba(247,240,230,.82);color:var(--navy);
+    border:1px solid rgba(138,106,47,.55);border-radius:50%;background:rgba(247,242,251,.82);color:var(--navy);
     font-size:26px;line-height:1;font-family:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;
-    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(31,58,52,.18);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(42,31,69,.18);
     -webkit-tap-highlight-color:transparent;transition:opacity .2s,background .2s,top .25s ease}
   .rail-arrow.prev{left:2px}
   .rail-arrow.next{right:2px}
-  .rail-arrow:hover:not(:disabled){background:rgba(247,240,230,.96);color:var(--brown)}
+  .rail-arrow:hover:not(:disabled){background:rgba(247,242,251,.96);color:var(--brown)}
   .rail-arrow:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
   .rail-arrow:disabled{opacity:.38;border-color:rgba(138,106,47,.4);cursor:default;box-shadow:none}
   .rail-arrow[hidden]{display:none}
   .card{flex:0 0 86%;scroll-snap-align:center;background:#fff;border-radius:var(--radius);
-        padding:18px 16px;box-shadow:0 6px 22px rgba(31,58,52,.10);border:1px solid rgba(31,58,52,.06)}
+        padding:18px 16px;box-shadow:0 6px 22px rgba(42,31,69,.10);border:1px solid rgba(42,31,69,.06)}
   .card h3{margin:0 0 4px;font-size:19px;color:var(--navy);letter-spacing:.02em;line-height:1.5}
   .card h3 em{font-style:normal;color:var(--brown)}
   .card .sub{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
-  .card p{margin:0 0 10px;font-size:15px;line-height:1.75;color:#3B4A45}
+  .card p{margin:0 0 10px;font-size:15px;line-height:1.75;color:#3E3458}
 
   .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
-  .grid6 div{background:#F3EDE4;border:1px solid rgba(31,58,52,.08);border-radius:12px;
+  .grid6 div{background:#EFE8F7;border:1px solid rgba(42,31,69,.08);border-radius:12px;
              padding:10px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--navy)}
   .grid6 div span{display:block;font-size:16px;margin-bottom:3px}
 
-  .box{background:#F9F4EC;border:1px dashed rgba(31,58,52,.18);border-radius:14px;padding:14px;margin-top:12px}
+  .box{background:#FAF7FD;border:1px dashed rgba(42,31,69,.18);border-radius:14px;padding:14px;margin-top:12px}
   .box .bt{font-size:12.5px;font-weight:800;color:var(--brown-text);letter-spacing:.1em;margin-bottom:8px;text-align:center}
   .box ul{margin:0;padding:0;list-style:none}
-  .box li{position:relative;padding-left:22px;font-size:14.5px;color:#3B4A45;margin-bottom:8px}
+  .box li{position:relative;padding-left:22px;font-size:14.5px;color:#3E3458;margin-bottom:8px}
   .box li:last-child{margin-bottom:0}
   .box li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brown);font-weight:800}
   .box.warn li::before{content:"✕";color:var(--red)}
@@ -207,14 +207,14 @@
   /* 三大服務 */
   /* 圖示＋標題＋標籤在上一排，說明文字整排攤開在下（不再被圖示欄擠窄而多換行）；
      內層 div 用 display:contents 讓 h4/tagsm/p 直接成為 grid 項目 */
-  .svc{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:21px 0;border-bottom:1px dashed rgba(31,58,52,.12)}
+  .svc{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:21px 0;border-bottom:1px dashed rgba(42,31,69,.12)}
   .svc:last-child{border-bottom:0;padding-bottom:8px}
   .svc>div:not(.ico){display:contents}
-  .svc .ico{grid-row:1 / span 2;width:40px;height:40px;border-radius:12px;background:#F3EDE4;display:flex;
+  .svc .ico{grid-row:1 / span 2;width:40px;height:40px;border-radius:12px;background:#EFE8F7;display:flex;
             align-items:center;justify-content:center;font-size:19px}
   .svc h4{margin:0;font-size:16px;color:var(--navy);align-self:end}
   .svc .tagsm{font-size:12px;color:var(--brown-text);font-weight:700;letter-spacing:.06em;align-self:start}
-  .svc p{grid-column:1 / -1;margin:8px 0 0;font-size:14px;color:#4E5A53;line-height:1.75}
+  .svc p{grid-column:1 / -1;margin:8px 0 0;font-size:14px;color:#4D4366;line-height:1.75}
   /* 聯絡卡（最後一張）自然高度最短：用行距補，不加字 */
   .card:last-child .box{margin-top:16px;padding:18px 14px}
   .card:last-child .info.flat{margin-top:18px}
@@ -230,26 +230,26 @@
   .stats b{display:block;flex:0 0 auto;font-size:18px;color:var(--gold-2);letter-spacing:.02em;line-height:1.3;text-align:left}
   .stats span{font-size:12px;color:#C8D8D0;letter-spacing:.02em;min-width:0}
   .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-  .steps li{position:relative;padding:5px 0 5px 42px;border-bottom:1px dashed rgba(31,58,52,.10);font-size:13.5px;line-height:1.6;color:#3B4A45}
+  .steps li{position:relative;padding:5px 0 5px 42px;border-bottom:1px dashed rgba(42,31,69,.10);font-size:13.5px;line-height:1.6;color:#3E3458}
   .steps li:last-child{border-bottom:0}
   .steps li::before{counter-increment:s;content:"0" counter(s);position:absolute;left:0;top:5px;
-        font-size:13px;font-weight:800;color:#fff;background:#3A6B5E;border-radius:8px;padding:3px 7px}
+        font-size:13px;font-weight:800;color:#fff;background:#8A6A2F;border-radius:8px;padding:3px 7px}
   .steps b{color:var(--navy)}
 
   /* 2x2 工藝 */
   .craft{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-  .craft figure{margin:0;background:#F9F4EC;border-radius:14px;overflow:hidden;border:1px solid rgba(31,58,52,.07)}
-  .craft .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#EFE8DC,#EFE8DC 8px,#F7F1E8 8px,#F7F1E8 16px);
-             display:flex;align-items:center;justify-content:center;font-size:11px;color:#9DA5A0;letter-spacing:.1em}
+  .craft figure{margin:0;background:#FAF7FD;border-radius:14px;overflow:hidden;border:1px solid rgba(42,31,69,.07)}
+  .craft .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#EAE2F4,#EAE2F4 8px,#F7F2FB 8px,#F7F2FB 16px);
+             display:flex;align-items:center;justify-content:center;font-size:11px;color:#9A90B2;letter-spacing:.1em}
   .craft img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
   .craft figcaption{padding:9px 9px 11px}
   .craft h4{margin:0 0 3px;font-size:14.5px;color:var(--navy)}
-  .craft p{margin:0;font-size:12.5px;color:#616C64;line-height:1.65}
+  .craft p{margin:0;font-size:12.5px;color:#5C5273;line-height:1.65}
 
   /* 作品牆 */
   /* 3 欄 × 4 列＝12 格：第一張 2×2 佔 4 格 + 其餘 8 張各 1 格 */
   .wall{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 20px 0;padding:0;gap:4px;background:none;box-shadow:none}
-  .wall figure{margin:0;border-radius:8px;overflow:hidden;background:#F9F4EC;border:1px solid rgba(31,58,52,.07);
+  .wall figure{margin:0;border-radius:8px;overflow:hidden;background:#FAF7FD;border:1px solid rgba(42,31,69,.07);
                transition:transform .12s ease-out}
   .wall figure.is-pressed{transform:scale(.96)}
   .wall figure:first-child{grid-column:span 2;grid-row:span 2;position:relative}
@@ -262,18 +262,18 @@
   .wall-head span{color:var(--muted);font-size:12.5px}
   .wall-head em{margin-left:auto;font-style:normal;color:var(--muted);font-size:11.5px;letter-spacing:.06em}
   .wall img,.craft img{cursor:zoom-in}
-  .wall .ph{aspect-ratio:1/1;background:repeating-linear-gradient(45deg,#EFE8DC,#EFE8DC 8px,#F7F1E8 8px,#F7F1E8 16px);
-            display:flex;align-items:center;justify-content:center;font-size:10px;color:#9DA5A0;letter-spacing:.1em}
+  .wall .ph{aspect-ratio:1/1;background:repeating-linear-gradient(45deg,#EAE2F4,#EAE2F4 8px,#F7F2FB 8px,#F7F2FB 16px);
+            display:flex;align-items:center;justify-content:center;font-size:10px;color:#9A90B2;letter-spacing:.1em}
 
   /* Google 評論 */
-  .rev{display:flex;gap:11px;padding:12px 0;border-bottom:1px dashed rgba(31,58,52,.12)}
+  .rev{display:flex;gap:11px;padding:12px 0;border-bottom:1px dashed rgba(42,31,69,.12)}
   .rev:last-of-type{border-bottom:0}
-  .rev .pic{flex:0 0 74px;width:74px;height:74px;border-radius:10px;overflow:hidden;background:#EFE8DC}
+  .rev .pic{flex:0 0 74px;width:74px;height:74px;border-radius:10px;overflow:hidden;background:#EAE2F4}
   .rev .pic img{width:100%;height:100%;object-fit:cover;display:block}
-  .rev .pic.ph{display:flex;align-items:center;justify-content:center;font-size:10px;color:#9DA5A0;text-align:center;padding:4px}
+  .rev .pic.ph{display:flex;align-items:center;justify-content:center;font-size:10px;color:#9A90B2;text-align:center;padding:4px}
   .rev .who{font-size:13px;font-weight:800;color:var(--navy)}
   .rev .stars{color:#E8A33D;font-size:12px;letter-spacing:.08em}
-  .rev .txt{font-size:13px;color:#4E5A53;line-height:1.65;margin:3px 0 0}
+  .rev .txt{font-size:13px;color:#4D4366;line-height:1.65;margin:3px 0 0}
 
   .count{text-align:center;font-size:12px;color:var(--muted);margin:-4px 0 0;letter-spacing:.06em}
   .count b{color:var(--navy)}
@@ -283,7 +283,7 @@
   .count.is-dots i{position:relative;box-sizing:border-box;width:44px;height:44px;cursor:pointer;
         -webkit-tap-highlight-color:transparent}
   .count.is-dots i::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;
-        border-radius:4px;background:rgba(31,58,52,.42);transition:width .2s,margin .2s,background-color .2s}
+        border-radius:4px;background:rgba(42,31,69,.42);transition:width .2s,margin .2s,background-color .2s}
   .count.is-dots i.on::before{width:22px;margin-left:-11px;background-color:var(--brown)}
   .count.is-dots i:focus-visible{outline:2px solid var(--brown);outline-offset:-4px;border-radius:12px}
   /* 滑動提示（同 jerry）：sticky 黏在頂部分享列下方，只在 .rail-sec 範圍內；
@@ -343,10 +343,10 @@
 
   /* 門市資訊 */
   .info{margin:6px 20px 0;background:#fff;border-radius:var(--radius);padding:16px;
-        box-shadow:0 6px 22px rgba(31,58,52,.08);border:1px solid rgba(31,58,52,.06)}
+        box-shadow:0 6px 22px rgba(42,31,69,.08);border:1px solid rgba(42,31,69,.06)}
   /* 卡片裡的聯絡資訊：不再自成一張白卡（避免卡片包卡片），改用內距＋分隔線 */
   .info.flat{margin:14px 0 0;padding:0 12px;border:0;box-shadow:none;background:none;border-radius:0}
-  .info .row{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px dashed rgba(31,58,52,.10);font-size:14.5px}
+  .info .row{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px dashed rgba(42,31,69,.10);font-size:14.5px}
   .info .row:last-child{border-bottom:0}
   .info .k{flex:0 0 68px;color:var(--muted);font-size:12.5px;letter-spacing:.06em}
   /* 連結：用 min-height 44px 撐開可點區（原 37px） */
@@ -359,12 +359,12 @@
 
   /* 置頂分享列：滑到哪裡都按得到 */
   .topbar{position:sticky;top:0;z-index:30;padding:8px 16px 6px;
-          background:linear-gradient(180deg,var(--paper) 70%,rgba(247,241,232,.85) 100%)}
+          background:linear-gradient(180deg,var(--paper) 70%,rgba(247,242,251,.85) 100%)}
   /* 次要樣式：白底＋細外框＋深藍字，主角讓給底部 .dock 的 LINE／電話（min-height 44px：原 35px） */
-  .topbar button{width:100%;min-height:44px;padding:10px;border:1px solid rgba(31,58,52,.28);border-radius:12px;
+  .topbar button{width:100%;min-height:44px;padding:10px;border:1px solid rgba(42,31,69,.28);border-radius:12px;
           background:#fff;color:var(--navy);
           font-size:14px;font-weight:700;font-family:inherit;letter-spacing:.06em;
-          box-shadow:0 1px 2px rgba(31,58,52,.08);
+          box-shadow:0 1px 2px rgba(42,31,69,.08);
           transform:translateY(0);
           transition:transform .07s ease, box-shadow .07s ease, filter .12s ease}
   .topbar button:active,.topbar button.is-pressed{
@@ -386,9 +386,9 @@
   .dock{position:sticky;bottom:0;z-index:30;margin-top:18px;
         display:grid;grid-template-columns:1.4fr 1fr;gap:10px;
         padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-        background:linear-gradient(180deg,rgba(247,240,230,.82) 0%,rgba(247,240,230,.97) 40%);
+        background:linear-gradient(180deg,rgba(247,242,251,.82) 0%,rgba(247,242,251,.97) 40%);
         backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-        border-top:1px solid rgba(31,58,52,.10)}
+        border-top:1px solid rgba(42,31,69,.10)}
   .dock .btn{flex-direction:row;gap:8px;min-height:48px;padding:12px 8px;font-size:15px;font-weight:800}
   /* 底部常駐列：靜止 1.5 秒後自動收起（不再蓋住下方內容），一捲動／拖曳就滑出來。
      捲到頁尾時維持顯示（那時它已在自然位置，不會蓋到東西）。
@@ -400,14 +400,14 @@
   .share{margin:18px 20px 0}
   .share button{width:100%;padding:16px;border:0;border-radius:14px;background:var(--navy);color:#fff;
         font-size:15px;font-weight:800;font-family:inherit;letter-spacing:.06em;
-        box-shadow:0 5px 0 #1A2A26, 0 10px 18px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.22);
+        box-shadow:0 5px 0 #4A3814, 0 10px 18px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.22);
         transform:translateY(0);
         transition:transform .07s ease, box-shadow .07s ease, filter .12s ease}
   .share button:active,.share button.is-pressed{
         transform:translateY(4px);filter:brightness(1.08);
-        box-shadow:0 1px 0 #1A2A26, 0 4px 10px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.16)}
+        box-shadow:0 1px 0 #4A3814, 0 4px 10px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.16)}
   .tip{font-size:12px;color:var(--muted);text-align:center;margin:10px 20px 0;line-height:1.75}
-  #diag{display:none;margin:14px 20px 0;padding:12px 14px;border-radius:12px;background:#17231F;
+  #diag{display:none;margin:14px 20px 0;padding:12px 14px;border-radius:12px;background:#1E1633;
         color:#8FE3B0;font:12px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
   #diag.show{display:block}
   #diag .bad{color:#FF9B8A}
@@ -422,13 +422,13 @@
   html.share-mode #shareScreen{display:flex}
   #shareScreen .ss-logo{font-weight:900;color:var(--navy);letter-spacing:.14em;font-size:19px;margin:40px 0 6px}
   #shareScreen .ss-logo small{display:block;font-size:11px;letter-spacing:.3em;color:var(--brown-text);margin-top:7px;font-weight:700}
-  #shareScreen .ss-tip{color:#4E5A53;font-size:14px;line-height:1.95;margin:26px 0 14px}
+  #shareScreen .ss-tip{color:#4D4366;font-size:14px;line-height:1.95;margin:26px 0 14px}
   /* 主按鈕：立體（漸層 + 硬邊厚度 + 內高光）、正下方置中、按下會沉下去 */
   #shareScreen button{display:block;width:100%;max-width:460px;margin:0 auto;
           padding:22px 18px;border:0;border-radius:16px;
-          background:linear-gradient(180deg,#4A5F57 0%,var(--navy) 52%,#202C27 100%);
+          background:linear-gradient(180deg,#57417F 0%,var(--navy) 52%,#2C1F47 100%);
           color:#fff;font-size:20px;font-weight:800;font-family:inherit;letter-spacing:.06em;
-          box-shadow:0 6px 0 #1A2A26, 0 14px 24px rgba(20,36,32,.34),
+          box-shadow:0 6px 0 #4A3814, 0 14px 24px rgba(74,56,20,.34),
                      inset 0 1px 0 rgba(255,255,255,.24);
           transform:translateY(0);
           transition:transform .07s ease, box-shadow .07s ease, filter .12s ease;
@@ -437,41 +437,41 @@
   #shareScreen button:active,
   #shareScreen button.is-pressed{
           transform:translateY(5px);
-          box-shadow:0 1px 0 #1A2A26, 0 5px 12px rgba(20,36,32,.26),
+          box-shadow:0 1px 0 #4A3814, 0 5px 12px rgba(74,56,20,.26),
                      inset 0 1px 0 rgba(255,255,255,.18);
           filter:brightness(1.07)}
   /* 處理中（選擇器已開啟）：維持按下的樣子並變暗 */
   #shareScreen button.is-busy{
           transform:translateY(4px);cursor:default;filter:brightness(.93);
-          box-shadow:0 2px 0 #1A2A26, 0 8px 16px rgba(20,36,32,.3),
+          box-shadow:0 2px 0 #4A3814, 0 8px 16px rgba(74,56,20,.3),
                      inset 0 1px 0 rgba(255,255,255,.16)}
   /* 底部 CTA 條：靠 flex 推到底部（margin-top:auto），內容變長時 sticky 也會黏著 */
   #shareScreen .ss-bar{
           position:sticky;bottom:0;margin-top:auto;z-index:50;width:auto;
           margin-left:-22px;margin-right:-22px;
           padding:14px 22px calc(16px + env(safe-area-inset-bottom));
-          background:linear-gradient(180deg,rgba(247,240,230,.70) 0%,rgba(247,240,230,.97) 45%);
+          background:linear-gradient(180deg,rgba(247,242,251,.70) 0%,rgba(247,242,251,.97) 45%);
           backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-          border-top:1px solid rgba(31,58,52,.10)}
+          border-top:1px solid rgba(42,31,69,.10)}
   #shareScreen .ss-bar button{margin:0 auto}
   /* 「用 LINE 開啟並分享」連結：外觀與 #shareScreen button 一致（它是 <a>，不是 button） */
   #shareScreen .ss-openline{display:block;box-sizing:border-box;width:100%;max-width:460px;margin:0 auto 14px;
           padding:22px 18px;border:0;border-radius:16px;text-align:center;text-decoration:none;
-          background:linear-gradient(180deg,#4A5F57 0%,var(--navy) 52%,#202C27 100%);
+          background:linear-gradient(180deg,#57417F 0%,var(--navy) 52%,#2C1F47 100%);
           color:#fff;font-size:20px;font-weight:800;font-family:inherit;letter-spacing:.06em;
-          box-shadow:0 6px 0 #1A2A26, 0 14px 24px rgba(20,36,32,.34),
+          box-shadow:0 6px 0 #4A3814, 0 14px 24px rgba(74,56,20,.34),
                      inset 0 1px 0 rgba(255,255,255,.24);
           transform:translateY(0);
           transition:transform .07s ease, box-shadow .07s ease, filter .12s ease;
           -webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
   #shareScreen .ss-openline:active{
           transform:translateY(5px);
-          box-shadow:0 1px 0 #1A2A26, 0 5px 12px rgba(20,36,32,.26),
+          box-shadow:0 1px 0 #4A3814, 0 5px 12px rgba(74,56,20,.26),
                      inset 0 1px 0 rgba(255,255,255,.18);
           filter:brightness(1.07)}
-  #ssDiag{display:none;margin:26px 0 0;padding:12px 14px;border-radius:12px;background:#17231F;color:#D5E0DA;
+  #ssDiag{display:none;margin:26px 0 0;padding:12px 14px;border-radius:12px;background:#1E1633;color:#D5E0DA;
           font-size:11px;line-height:1.7;text-align:left;white-space:pre-wrap;font-family:Menlo,Consolas,monospace}
-  #shareScreen .ss-loading{display:none;color:#4E5A53;font-size:15px;font-weight:700;
+  #shareScreen .ss-loading{display:none;color:#4D4366;font-size:15px;font-weight:700;
     letter-spacing:.08em;text-align:center;margin:auto 0;padding:60px 0}
   html.share-wait #shareScreen .ss-loading{display:block}
   html.share-wait #shareScreen .ss-logo,
@@ -521,32 +521,32 @@
   .hero .slogan{margin-top:14px}
   .hero .slogan .big{font-size:24px;letter-spacing:.04em}
   .hero .cta-row{margin-top:20px}
-  .hero::after{background:radial-gradient(120% 85% at 82% -12%,rgba(127,181,154,.30),transparent 62%)}
+  .hero::after{background:radial-gradient(120% 85% at 82% -12%,rgba(232,214,188,.30),transparent 62%)}
   .about-sec{margin:0 16px 8px}
   .about-sec .about{margin:0 0 12px}
   .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .st-grid>div{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:14px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
   .st-grid b{font-size:21px;line-height:1.3;color:var(--gold-2);font-weight:800;letter-spacing:.02em}
-  .st-grid span{font-size:12.5px;line-height:1.5;color:#E3DAF0}
+  .st-grid span{font-size:12.5px;line-height:1.5;color:#E6DDF2}
   .card .bt2{margin:14px 0 8px;font-size:12.5px;font-weight:800;color:var(--brown-text);letter-spacing:.1em}
-  .card .note{margin:10px 0 0;font-size:13px;line-height:1.7;color:#4E5A53}
+  .card .note{margin:10px 0 0;font-size:13px;line-height:1.7;color:#4D4366}
   .card .pledge{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--navy);line-height:1.7}
   .pts{list-style:none;margin:0;padding:0}
-  .pts li{position:relative;padding-left:22px;margin-bottom:6px;font-size:14px;line-height:1.65;color:#3B4A45}
+  .pts li{position:relative;padding-left:22px;margin-bottom:6px;font-size:14px;line-height:1.65;color:#3E3458}
   .pts li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brown);font-weight:800}
   .dims{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .dims div{background:#F3EDF8;border:1px solid rgba(75,54,124,.10);border-radius:12px;padding:9px 8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--navy)}
+  .dims div{background:#F3EDF8;border:1px solid rgba(58,42,92,.10);border-radius:12px;padding:9px 8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--navy)}
   .dims span{display:block;font-size:17px;margin-bottom:2px}
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
   .facts.one{grid-template-columns:1fr;gap:6px}
   .facts div{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
   .facts.one div{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
   .facts b{font-size:17px;line-height:1.3;color:var(--gold-2);letter-spacing:.02em}
-  .facts span{font-size:12px;line-height:1.5;color:#E3DAF0}
+  .facts span{font-size:12px;line-height:1.5;color:#E6DDF2}
   .facts.one span{text-align:right}
   .lines{display:flex;flex-wrap:wrap;gap:6px}
-  .lines span{background:#F3EDF8;border:1px solid rgba(75,54,124,.12);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.5}
-  .lines.creds2 span{background:#fff;border-color:rgba(78,139,98,.45)}
+  .lines span{background:#F3EDF8;border:1px solid rgba(58,42,92,.12);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.5}
+  .lines.creds2 span{background:#fff;border-color:rgba(201,168,107,.45)}
   .th-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
   .th-btns.three{grid-template-columns:1fr 1fr 1fr}
   .th-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 8px;border-radius:12px;
@@ -642,8 +642,8 @@
       <h3>聯絡<em>我</em></h3>
       <div class="box" style="text-align:center;border-style:solid">
         <p style="margin:0 0 6px;font-weight:800;color:var(--navy);font-size:15px">健康，不用靠猜。</p>
-        <p style="margin:0;font-weight:800;color:#3E7A55;font-size:15px">先檢測，再管理。</p>
-        <p style="margin:8px 0 0;font-size:13.5px;color:#4E5A53">歡迎 LINE 詢問，預約制。</p>
+        <p style="margin:0;font-weight:800;color:#8A6A2F;font-size:15px">先檢測，再管理。</p>
+        <p style="margin:8px 0 0;font-size:13.5px;color:#4D4366">歡迎 LINE 詢問，預約制。</p>
       </div>
       <div class="info flat">
         <div class="row"><div class="k">電話</div><div><a href="https://liff.line.me/2011946176-OWaDN0zD?t=1&amp;c=jiayu&amp;to=tel&amp;u=tel%3A%2B886976272134" target="_blank" rel="noopener">0976-272134</a></div></div>
@@ -1329,7 +1329,7 @@ async function shareCard(){
         const shareBtn = { type:'button', style:'secondary', action:{ type:'uri', label:'分享給好友', uri:'https://liff.line.me/2011946176-sSZrwQFG?share=1' } };
         const bodyOf = (t, extra) => ({ type:'box', layout:'vertical', contents:
           [ { type:'text', text:t, color:'#B4462F', weight:'bold' },
-            { type:'text', text:'看到這張＝這一版可用', size:'sm', color:'#4E5A53', wrap:true } ].concat(extra || []) });
+            { type:'text', text:'看到這張＝這一版可用', size:'sm', color:'#4D4366', wrap:true } ].concat(extra || []) });
 
         // A：三顆導航按鈕（基本樣式、橫向）＋分享鈕放 body
         const deckA = P.map((b,i) => ({ type:'bubble', hero: JSON.parse(JSON.stringify(b.hero)),
@@ -1435,7 +1435,7 @@ async function shareCard(){
         const shareBtn = () => ({ type:'button', style:'secondary', action:{ type:'uri', label:'分享給好友', uri: L + '?share=1' }});
         const hbox = kids => ({ type:'box', layout:'horizontal', spacing:'sm', contents:kids });
         const txts = t => [ { type:'text', text:t, color:'#B4462F', weight:'bold' },
-                            { type:'text', text:'看到這張＝這個組合可用', size:'sm', color:'#4E5A53', wrap:true } ];
+                            { type:'text', text:'看到這張＝這個組合可用', size:'sm', color:'#4D4366', wrap:true } ];
         const bubble = (t, bodyExtra, footerKids, withHero) => {
           const b = {};
           if(withHero) b.hero = cp(HERO);
@@ -1460,10 +1460,10 @@ async function shareCard(){
         const goodFooter = P[0].footer;
         const bodySimple = (t, sub) => ({ type:'box', layout:'vertical', contents:[
           { type:'text', text:t, color:'#B4462F', weight:'bold' },
-          { type:'text', text:sub, size:'sm', color:'#4E5A53', wrap:true } ]});
+          { type:'text', text:sub, size:'sm', color:'#4D4366', wrap:true } ]});
         const bodyWithSep = (t, sub) => ({ type:'box', layout:'vertical', contents:[
           { type:'text', text:t, color:'#B4462F', weight:'bold' },
-          { type:'text', text:sub, size:'sm', color:'#4E5A53', wrap:true },
+          { type:'text', text:sub, size:'sm', color:'#4D4366', wrap:true },
           { type:'separator', margin:'md', color:'#E8E1D5' },
           { type:'text', text:'樣式文字（xl 粗體）', size:'xl', color:'#1F3A37', weight:'bold', align:'start', margin:'md' } ]});
         const mkCard = (t, body) => ({ type:'flex', altText:t,
